@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Robel Berhe | ML Engineering</title>
+  <meta name="description" content="Robel Berhe builds and evaluates language models, with a focus on reliability. Selected projects, research, résumé, and contact.">
+  <meta name="theme-color" content="#f7f7ef">
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Robel Berhe | ML Engineering">
+  <meta property="og:description" content="LLM evaluation and reliability. Explore Skylark, a benchmark contamination audit, and selected research.">
+  <meta property="og:url" content="https://robelabcd.github.io/">
+  <meta property="og:image" content="https://robelabcd.github.io/assets/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Robel Berhe, ML engineering, LLM evaluation and reliability">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Robel Berhe | ML Engineering">
+  <meta name="twitter:description" content="LLM evaluation and reliability. Selected engineering projects and research.">
+  <meta name="twitter:image" content="https://robelabcd.github.io/assets/social-preview.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header id="top">
+    <div class="wrap mast">
+      <a href="#top" class="brand"><span class="monogram" aria-hidden="true">RB</span><span>Robel Berhe</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#work">Projects</a>
+        <a href="#research">Research</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <p class="label">ML engineering · LLM evaluation and reliability</p>
+        <h1 id="name">Robel Berhe</h1>
+        <p class="intro">I fine-tune and evaluate language models, with a focus on AI reliability and safety. I'm an MS Computer Science student at George Washington University, seeking ML engineering internships, and full-time roles from 2028.</p>
+        <div class="hero-links">
+          <a class="button" href="#work">View projects</a>
+          <div class="hero-contact-links">
+            <a href="https://docs.google.com/document/d/115fOmRfV-u-Sy9-VuOu6ELk6zF3RPpdQiljz7pdBPPo/edit?usp=sharing">Résumé</a>
+            <a href="mailto:robelseyoum34@gmail.com">Email</a>
+            <a href="https://www.linkedin.com/in/robel-berhe-56b87b22a/">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+      <figure class="experiment">
+        <figcaption>Skylark tool-use evaluation</figcaption>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-label"><span>Qwen3-1.7B · Zero-shot</span><strong>41%</strong></div>
+            <div class="track" aria-hidden="true"><div class="fill" style="--score:41%"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Qwen3-1.7B · Few-shot</span><strong>45%</strong></div>
+            <div class="track" aria-hidden="true"><div class="fill" style="--score:45%"></div></div>
+          </div>
+          <div class="bar-row tuned">
+            <div class="bar-label"><span>Qwen3-1.7B · LoRA fine-tuned</span><strong>81%</strong></div>
+            <div class="track" aria-hidden="true"><div class="fill" style="--score:81%"></div></div>
+          </div>
+          <div class="bar-row commercial">
+            <div class="bar-label"><span>OpenAI gpt-6.1-terra · Zero-shot</span><strong>98%</strong></div>
+            <div class="track" aria-hidden="true"><div class="fill" style="--score:98%"></div></div>
+          </div>
+        </div>
+        <p class="chart-note">Share of 100 hand-written cases answered correctly.</p>
+        <div class="chart-example">
+          <p>“Seattle to Portland on the 18th — what have you got?”</p>
+          <p><strong>Expected</strong> Ask which Portland before searching.</p>
+        </div>
+        <a class="source" href="https://github.com/Robelabcd/skylark-lora/blob/main/docs/scoring.md">Read the scoring rules</a>
+      </figure>
+    </section>
+
+    <section id="work" class="section" aria-labelledby="work-title">
+      <div class="section-heading"><h2 id="work-title">Selected work</h2><a href="https://github.com/Robelabcd?tab=repositories">GitHub repositories</a></div>
+      <div class="featured">
+        <article class="case-study" id="skylark">
+          <p class="label">Fine-tuning · PyTorch / PEFT</p>
+          <h3>Skylark</h3>
+          <p class="lead">Fine-tuned Qwen3-1.7B with LoRA to pick the right action for flight requests, raising accuracy from 41% zero-shot to 81%.</p>
+          <p>Two-person course project; Anjali Kannan ran the commercial-model baseline.</p>
+          <details class="project-details" open>
+            <summary>Implementation and evaluation</summary>
+            <p><strong>My contribution.</strong> I wrote the tool contract, test cases, scorer, and data generator. I implemented LoRA in PyTorch, verified it against Hugging Face PEFT, and trained it on one L4 GPU in 143 minutes. The project used 4,000 generated training examples and 400 development examples, separate from the 100 hand-written test cases.</p>
+            <p><strong>Where it still failed.</strong> Of the 19 missed cases, 10 chose the wrong action, six supplied the wrong arguments, and three supplied arguments that failed validation.</p>
+            <p><strong>Trade-off.</strong> The commercial zero-shot run reached 98% at a median 1.63 seconds and an estimated $0.88 per 1,000 requests at the prices used in the report. The repo reports about 4.6 seconds for Qwen3-1.7B on a Colab T4. That figure comes from a separate hardware setup.</p>
+          </details>
+          <div class="link-row"><a class="source" href="https://github.com/Robelabcd/skylark-lora">Repository</a><a class="source" href="https://github.com/Robelabcd/skylark-lora/blob/main/results/qwen3-1.7b_lora_r16_scored.jsonl">Scored test cases</a><a class="source" href="https://github.com/Robelabcd/skylark-lora/blob/main/docs/openai_baseline.md">Commercial baseline</a></div>
+        </article>
+
+        <article class="case-study" id="audit">
+          <p class="label">Model evaluation · GWU team project</p>
+          <h3>Benchmark Contamination Audit</h3>
+          <p class="lead">Scanned about 37 billion training tokens for benchmark overlap. SciQ stood out (14.1% and 24.7% on two datasets); the other eight benchmarks were each at or below 2%.</p>
+          <dl class="audit-results">
+            <div><dt>SciQ questions flagged on 10B tokens</dt><dd>14.1%</dd></div>
+            <div><dt>SciQ questions flagged on 26.7B tokens</dt><dd>24.7%</dd></div>
+          </dl>
+          <details class="project-details" open>
+            <summary>How I ran it</summary>
+            <p>I built the scanner using a teammate's 13-gram hashing code and index format. I split the scan across 12 Slurm jobs and added 13 tests. A question was flagged when at least half of its 13-token sequences appeared in the training data.</p>
+          </details>
+          <a class="source" href="/audit/">Read the audit</a>
+        </article>
+      </div>
+
+      <div class="other-projects">
+        <article class="media-project">
+          <div>
+            <p class="label">Creative tooling · Python / FFmpeg</p>
+            <h3>Three Rounds</h3>
+            <p>An 83-second AI-generated film about leaving Addis Ababa to study abroad, told through an Ethiopian coffee ceremony. A single JSON storyboard drives the visuals, narration, music, and subtitles.</p>
+            <a class="source" href="https://github.com/Robelabcd/heritage-short">Storyboard and pipeline</a>
+          </div>
+          <figure class="film">
+            <video controls playsinline preload="none" poster="assets/three-rounds-poster.jpg" aria-label="Three Rounds, 83-second film">
+              <source src="assets/three-rounds.mp4" type="video/mp4">
+              <a href="assets/three-rounds.mp4">Download the film</a>
+            </video>
+            <figcaption>83 seconds · AI-generated visuals, narration, and score · English subtitles</figcaption>
+          </figure>
+        </article>
+        <article class="media-project">
+          <div>
+            <p class="label">Computer architecture · JavaScript / Python</p>
+            <h3>C6461 Machine Simulator</h3>
+            <p>A browser-based instruction-set simulator. I fixed a reset loop that was clearing the cache once per memory word and kept keyboard input responsive by yielding between instruction bursts.</p>
+            <p>The reference simulator checks the sample program across eight hand-written cases and 300 randomized trials. Browser tests exercise the simulator through its interface.</p>
+            <a class="source" href="https://github.com/Robelabcd/CSCI-6461---Machine-simulator#verification">Source and tests</a>
+          </div>
+          <figure class="simulator">
+            <a href="assets/simulator.png"><img src="assets/simulator.png" alt="C6461 simulator interface showing registers, memory, and the console during a sample run" loading="lazy" decoding="async"></a>
+            <figcaption>Screenshot from a browser test</figcaption>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section id="research" class="section split" aria-labelledby="research-title">
+      <h2 id="research-title">Research</h2>
+      <div class="notes">
+        <article>
+          <p class="label">TETWT 2025 · Best Paper of the Track</p>
+          <h3>Context-Aware Speech Emotion Recognition System Using Multi-Input Deep Learning Models</h3>
+          <p>I led the conference project. The team combined acoustic and contextual inputs to recognize emotion in speech. A related journal paper I co-authored reports 96.87% test accuracy on RAVDESS.</p>
+          <p class="authors">Journal co-authors: Veerendar S, Karthick Raghunath K M, Varun Gopi Gundabathula, and Vasanth Raj R.</p>
+          <a class="source" href="https://ijirt.org/publishedpaper/IJIRT178909_PAPER.pdf">Read the related journal paper</a>
+        </article>
+        <article>
+          <p class="label">ICICS 2025 · Published March 2026</p>
+          <h3>Adaptive and Fair Job Recommendation System Using Skill Evolution and Bias Mitigation Techniques</h3>
+          <p>I co-authored a recommender that uses recurrent networks to track changes in skills and adversarial training to reduce bias. The chapter reports a 0.92 F1 score.</p>
+          <p class="authors">Co-authors: Garima Sinha, Deborah K. Ambelo, Benyas A. Getachew, Samrawit G. Birhanu, Rufeyda A. Hassen, and Habtamu W. Gebre.</p>
+          <a class="source" href="https://doi.org/10.1201/9781003650201-1">Read the chapter</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="background" class="section split" aria-labelledby="background-title">
+      <h2 id="background-title">Background</h2>
+      <div class="notes">
+        <article><p class="label">Education · Expected January 2028</p><h3>George Washington University</h3><p>M.S. in Computer Science</p></article>
+        <article><p class="label">Education · 2025</p><h3>Jain (Deemed-to-be University)</h3><p>B.Tech. in Computer Science and Engineering</p></article>
+        <article><p class="label">Leadership · 2024–2025</p><h3>Inter Tech Hub</h3><p>Co-founded a student initiative and mentored 60+ students through applied ML and analytics projects, from problem framing to final presentation.</p></article>
+        <article><p class="label">Internship · 2023</p><h3>Rural Handmade</h3><p>Analyzed category-level pricing patterns across a 600+ product catalog and verified inventory and pricing entries against company records.</p></article>
+        <article>
+          <h3>Technical skills</h3>
+          <ul class="skills" aria-label="Technical skills"><li>Python</li><li>PyTorch</li><li>SQL</li><li>Hugging Face</li><li>JAX</li><li>scikit-learn</li><li>Slurm</li><li>Docker</li></ul>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer id="contact">
+    <div class="wrap foot">
+      <h2>Get in touch</h2>
+      <div class="foot-links">
+        <a href="mailto:robelseyoum34@gmail.com">robelseyoum34@gmail.com</a>
+        <a href="https://www.linkedin.com/in/robel-berhe-56b87b22a/">LinkedIn</a>
+        <a href="https://docs.google.com/document/d/115fOmRfV-u-Sy9-VuOu6ELk6zF3RPpdQiljz7pdBPPo/edit?usp=sharing">Résumé</a>
+        <a href="https://github.com/Robelabcd">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
