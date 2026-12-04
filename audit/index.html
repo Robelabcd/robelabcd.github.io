@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Benchmark Contamination Audit | Robel Berhe</title>
+  <meta name="description" content="How I scanned 37 billion pretraining tokens for overlap with language-model benchmark questions.">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Benchmark Contamination Audit | Robel Berhe">
+  <meta property="og:description" content="Results from scanning about 37 billion training tokens for overlap with nine benchmarks.">
+  <meta property="og:url" content="https://robelabcd.github.io/audit/">
+  <meta property="og:image" content="https://robelabcd.github.io/assets/audit-social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Benchmark Contamination Audit by Robel Berhe. SciQ overlap was 14.1% on 10B tokens and 24.7% on 26.7B tokens.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Benchmark Contamination Audit | Robel Berhe">
+  <meta name="twitter:description" content="Results from scanning about 37 billion training tokens for overlap with nine benchmarks.">
+  <meta name="twitter:image" content="https://robelabcd.github.io/assets/audit-social-preview.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap mast">
+      <a href="/" class="brand"><span class="monogram" aria-hidden="true">RB</span><span>Robel Berhe</span></a>
+      <nav aria-label="Main navigation"><a href="/#work">All projects</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap writeup">
+    <p class="label">George Washington University · Fall 2026 team project</p>
+    <h1>Benchmark Contamination Audit</h1>
+    <p class="lead">Which benchmark questions showed up in the data we were about to train on?</p>
+    <section aria-labelledby="findings">
+      <h2 id="findings">Findings</h2>
+      <p>SciQ stood out: 24.7% of its questions met the contamination threshold in a 26.7B-token dataset, and 14.1% in a 10B dataset. The other eight benchmarks were each at or below 2% on both. A question counted as contaminated when at least half of its 13-token sequences appeared in the training data. As a positive control, I planted two real benchmark questions in a copy of a data shard. The scan flagged both, finding 93% and 88% of their sequences.</p>
+      <table class="benchmark-table" aria-describedby="table-note">
+        <caption>Questions meeting the contamination threshold</caption>
+        <thead>
+          <tr><th scope="col">Benchmark</th><th scope="col">Questions</th><th scope="col">10B</th><th scope="col">26.7B</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">SciQ</th><td>1,000</td><td>14.1%</td><td>24.7%</td></tr>
+          <tr><th scope="row">MMLU</th><td>14,042</td><td>0.8%</td><td>2.0%</td></tr>
+          <tr><th scope="row">HellaSwag</th><td>10,042</td><td>0.5%</td><td>0.7%</td></tr>
+          <tr><th scope="row">ARC-Easy</th><td>2,376</td><td>0.7%</td><td>0.7%</td></tr>
+          <tr><th scope="row">PIQA</th><td>1,838</td><td>0.3%</td><td>0.5%</td></tr>
+          <tr><th scope="row">ARC-Challenge</th><td>1,172</td><td>0.3%</td><td>0.4%</td></tr>
+          <tr><th scope="row">LAMBADA</th><td>5,153</td><td>0%</td><td>0%</td></tr>
+          <tr><th scope="row">OpenBookQA</th><td>500</td><td>0%</td><td>0%</td></tr>
+          <tr><th scope="row">WinoGrande</th><td>1,267</td><td>0%</td><td>0%</td></tr>
+        </tbody>
+      </table>
+      <p class="table-note" id="table-note">Questions under 13 tokens can't be detected, including 215 of OpenBookQA's 500.</p>
+    </section>
+    <section aria-labelledby="method">
+      <h2 id="method">Method</h2>
+      <p>I built a scanner that checked 37,390 questions against about 37 billion tokens across 12 Slurm jobs, reusing a teammate's 13-gram hashing code and index format. I added 13 tests. The most frequent single matches were stock phrases, such as dates and number sequences, which led to the half-question threshold.</p>
+      <p><a class="source" href="https://github.com/OmarImamverdiyev/gw1b-f2026/blob/team4/contamination/team4/contamination/README.md">Audit code and documentation on GitHub</a></p>
+    </section>
+    <section aria-labelledby="also">
+      <h2 id="also">Also on this project</h2>
+      <p>I also configured and validated the shared JAX environment that the team used for language-model work on the university’s Slurm-managed GPU nodes.</p>
+    </section>
+    <section aria-labelledby="limits">
+      <h2 id="limits">Limits</h2>
+      <p>The scan misses paraphrases, reformatted copies and questions under 13 tokens. Overlap alone doesn't show that a model memorized a question or that its score changed.</p>
+    </section>
+    <a class="button" href="/#audit">Back to selected work</a>
+  </main>
+</body>
+</html>
